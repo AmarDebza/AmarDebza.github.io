@@ -116,7 +116,7 @@ main { padding-top:0 !important; margin-top:0 !important; }
     <nav class="ag-nav">
       <a href="#">Le jeu ▾</a><a href="#">Infos &amp; Tarifs ▾</a>
       <a href="#">Offres de groupe ▾</a><a href="#">Questions ▾</a>
-      <a class="ag-btn-ghost" href="?smtz-offer=gift60">Bon cadeau</a><span class="ag-lang"><a href="?lang=fr" data-lang="fr">FR</a>&nbsp;·&nbsp;<a href="?lang=en" data-lang="en">EN</a></span>
+      <a class="ag-btn-ghost" href="#">Bon cadeau</a><span class="ag-lang"><a href="?lang=fr" data-lang="fr">FR</a>&nbsp;·&nbsp;<a href="?lang=en" data-lang="en">EN</a></span>
     </nav>
   </header>
 
@@ -134,51 +134,19 @@ main { padding-top:0 !important; margin-top:0 !important; }
           sans réservation, sous réserve de disponibilité.</p>
         </div>
       </div>
-      <!-- the widget renders the offers exactly where the real site shows 1h00 / 1h30.
-           BARE ELEMENT ON PURPOSE — this is byte-for-byte the tag the client is given:
-           the key and the environment are compiled into the bundle, and the language
-           comes from <html lang="fr"> above. Adding attributes here would make the rig
-           test something the client will never run. -->
-      <activate-booking></activate-booking>
-      <!-- RIG-ONLY tester for the `show` attribute. With no ?show= in the URL the
-           element above stays BARE (what the client runs). ?show=game60,giftcard
-           is copied onto the element before the widget boots. -->
-      <div class="ag-rig" id="ag-rig">
-        <span>rig · show=</span>
-        <a href="?show=">all</a>
-        <a href="?show=game60">1h</a>
-        <a href="?show=game60,game90">1h + 1h30</a>
-        <a href="?show=game60,giftcard">1h + gift</a>
-        <a href="?show=giftcard">gift only</a>
-        <a href="?show=birthday">birthday</a>
-        <a href="?show=bogus">unknown → all</a>
-        <a href="?show=none">none (site buttons only)</a>
-        <span class="ag-rig-now" id="ag-rig-now"></span>
-      </div>
-      <!-- The SITE'S OWN BUTTONS — no widget card needed. Three ways, same
-           vocabulary as the ?smtz-offer= deep link (60, 90, 1h, 1h30, gift60,
-           gift90, birthday, birthday-adult):
-             1. any element with data-smtz-offer="…" (+ data-smtz-date / data-smtz-time)
-             2. a plain link to this page with ?smtz-offer=… — opens without a
-                reload; shared or opened in a new tab, it is the deep link itself
-             3. document.querySelector("activate-booking").open("birthday")
-           Pair with show="none" on the element to hide the widget's own card
-           (rig: ?show=none). The "Bon cadeau" link in the header is style 2. -->
+      <!-- CLIENT PRODUCT: the site keeps its own two booking buttons. The widget
+           renders no card (show="none") and only provides the booking drawer;
+           each button names its offer with data-smtz-offer (the ?smtz-offer=
+           deep-link vocabulary: 60 / 90). A shared ?smtz-offer=90 link still
+           opens the drawer on arrival. -->
+      <activate-booking show="none"></activate-booking>
       <div class="ag-site-buttons">
         <button type="button" class="ag-site-btn" data-smtz-offer="60">Réserver 1h</button>
         <button type="button" class="ag-site-btn" data-smtz-offer="90">Réserver 1h30</button>
-        <a class="ag-site-btn" href="?smtz-offer=gift90">Offrir 1h30 (lien)</a>
-        <button type="button" class="ag-site-btn" onclick="document.querySelector('activate-booking').open('birthday')">Anniversaire (JS)</button>
       </div>
-      <script>(function(){try{var p=new URLSearchParams(location.search);var show=p.get("show");
-var el=document.querySelector("activate-booking");
-if(show){el.setAttribute("show",show);}
-var lang=p.get("lang");
-// keep lang + show together on every rig link
-document.querySelectorAll("#ag-rig a, .ag-lang a").forEach(function(a){var u=new URL(a.getAttribute("href"),location.href);
-if(a.hasAttribute("data-lang")){if(show)u.searchParams.set("show",show);a.classList.toggle("on",a.getAttribute("data-lang")===document.documentElement.lang);}
-else if(lang)u.searchParams.set("lang",lang);a.setAttribute("href",u.search||"?");});
-document.getElementById("ag-rig-now").textContent=(show?'show="'+show+'"':"bare element")+" · html lang="+document.documentElement.lang+" · browser "+(navigator.language||"?");}catch(e){}})();</script>
+      <script>(function(){try{
+document.querySelectorAll(".ag-lang a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-lang")===document.documentElement.lang);});
+}catch(e){}})();</script>
     </div>
   </section>
 
@@ -216,10 +184,10 @@ document.getElementById("ag-rig-now").textContent=(show?'show="'+show+'"':"bare 
      3. No `integrity` / `crossorigin`: SRI forces a CORS-mode fetch and the
         widget CDN answers no Access-Control-Allow-Origin to third parties
         (AIR-CORS-01 / AIR-EMBED-01), so the script would not register at all.
-     4. This script tag and the bare <activate-booking> above are EXACTLY the
-        two lines handed to the client for the TEST environment — see
-        docs/reports/ACTIVATE-INTEGRATION-READINESS.md, "The embed snippet to
-        send the client". Keep them in sync: the rig is only worth anything
+     4. This script tag, the <activate-booking show="none"> and the site's two
+        data-smtz-offer buttons above are EXACTLY what the client runs on the
+        TEST environment — see docs/features/ACTIVATE-INTEGRATION-READINESS.md,
+        "Your own buttons". Keep them in sync: the rig is only worth anything
         while it runs what the client runs.
 -->
 <script defer src="https://sdk.activate-test.smeetz.com/activate-booking.js"></script>
