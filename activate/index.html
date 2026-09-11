@@ -27,6 +27,9 @@ document.documentElement.lang=lang;}catch(e){}})();</script>
 .ag-rig{margin-top:14px;padding:8px 10px;border:1px dashed #b9bdd6;border-radius:8px;font:12px/1.6 monospace;color:#575966;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .ag-rig a{color:#3d5bf2;text-decoration:none;border-bottom:1px dotted #3d5bf2}
 .ag-rig-now{margin-left:auto;color:#2e3046}
+.ag-site-buttons{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+.ag-site-btn{font:700 .95rem/1 inherit;padding:.8rem 1.3rem;border:0;border-radius:6px;cursor:pointer;color:#fff;
+  background:linear-gradient(90deg,#1ad1e8,#d436f0);text-decoration:none}
 .ag-lang a{color:inherit;text-decoration:none;opacity:.6}.ag-lang a.on{opacity:1;font-weight:800;text-decoration:underline}</style>
 </head>
 <body>
@@ -113,7 +116,7 @@ main { padding-top:0 !important; margin-top:0 !important; }
     <nav class="ag-nav">
       <a href="#">Le jeu ▾</a><a href="#">Infos &amp; Tarifs ▾</a>
       <a href="#">Offres de groupe ▾</a><a href="#">Questions ▾</a>
-      <a class="ag-btn-ghost" href="#">Bon cadeau</a><span class="ag-lang"><a href="?lang=fr" data-lang="fr">FR</a>&nbsp;·&nbsp;<a href="?lang=en" data-lang="en">EN</a></span>
+      <a class="ag-btn-ghost" href="?smtz-offer=gift60">Bon cadeau</a><span class="ag-lang"><a href="?lang=fr" data-lang="fr">FR</a>&nbsp;·&nbsp;<a href="?lang=en" data-lang="en">EN</a></span>
     </nav>
   </header>
 
@@ -149,7 +152,23 @@ main { padding-top:0 !important; margin-top:0 !important; }
         <a href="?show=giftcard">gift only</a>
         <a href="?show=birthday">birthday</a>
         <a href="?show=bogus">unknown → all</a>
+        <a href="?show=none">none (site buttons only)</a>
         <span class="ag-rig-now" id="ag-rig-now"></span>
+      </div>
+      <!-- The SITE'S OWN BUTTONS — no widget card needed. Three ways, same
+           vocabulary as the ?smtz-offer= deep link (60, 90, 1h, 1h30, gift60,
+           gift90, birthday, birthday-adult):
+             1. any element with data-smtz-offer="…" (+ data-smtz-date / data-smtz-time)
+             2. a plain link to this page with ?smtz-offer=… — opens without a
+                reload; shared or opened in a new tab, it is the deep link itself
+             3. document.querySelector("activate-booking").open("birthday")
+           Pair with show="none" on the element to hide the widget's own card
+           (rig: ?show=none). The "Bon cadeau" link in the header is style 2. -->
+      <div class="ag-site-buttons">
+        <button type="button" class="ag-site-btn" data-smtz-offer="60">Réserver 1h</button>
+        <button type="button" class="ag-site-btn" data-smtz-offer="90">Réserver 1h30</button>
+        <a class="ag-site-btn" href="?smtz-offer=gift90">Offrir 1h30 (lien)</a>
+        <button type="button" class="ag-site-btn" onclick="document.querySelector('activate-booking').open('birthday')">Anniversaire (JS)</button>
       </div>
       <script>(function(){try{var p=new URLSearchParams(location.search);var show=p.get("show");
 var el=document.querySelector("activate-booking");
