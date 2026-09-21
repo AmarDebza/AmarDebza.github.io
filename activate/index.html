@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tarifs et réservation — Activate (integration rig)</title>
-<!-- Google Tag Manager — this is what the real client page installs. The rig
-     plays the CLIENT's role: the container is host-owned; the widget only
+<title>Les quatre tuiles / the four tiles — Activate widget demo</title>
+<!-- Google Tag Manager — the CLIENT page owns the container; the widget only
      pushes smtz_* events into the dataLayer this snippet creates. -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -13,110 +12,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-M34N2W2W');</script>
 <!-- End Google Tag Manager -->
-<!-- Page language = what the CLIENT's site would declare. The rig derives it from
-     ?lang=fr|en (explicit test), else the browser/system language, and writes it
-     to <html lang> BEFORE the deferred widget script runs — the widget reads the
-     element's lang, then the nearest [lang] ancestor, then <html lang>. -->
-<script>(function(){try{var q=new URLSearchParams(location.search).get("lang");
-var nav=(navigator.language||navigator.userLanguage||"fr").toLowerCase();
-var lang=(q==="fr"||q==="en")?q:(nav.indexOf("en")===0?"en":"fr");
-document.documentElement.lang=lang;}catch(e){}})();</script>
+<script src="rig.js"></script>
 <link rel="preconnect" href="https://sdk.activate-test.smeetz.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>html,body{margin:0;padding:0}
-.ag-rig{margin-top:14px;padding:8px 10px;border:1px dashed #b9bdd6;border-radius:8px;font:12px/1.6 monospace;color:#575966;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
-.ag-rig a{color:#3d5bf2;text-decoration:none;border-bottom:1px dotted #3d5bf2}
-.ag-rig-now{margin-left:auto;color:#2e3046}
-.ag-site-buttons{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
-.ag-site-btn{font:700 .95rem/1 inherit;padding:.8rem 1.3rem;border:0;border-radius:6px;cursor:pointer;color:#fff;
-  background:linear-gradient(90deg,#1ad1e8,#d436f0);text-decoration:none}
-.ag-lang a{color:inherit;text-decoration:none;opacity:.6}.ag-lang a.on{opacity:1;font-weight:800;text-decoration:underline}</style>
+<link rel="stylesheet" href="rig.css">
+<style>html,body{margin:0;padding:0}</style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M34N2W2W"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-
-<style>
-/* ── activate-games.fr look-alike host page (isolation stress rig) ─────────
-   Faithful to https://activate-games.fr/tarifs-et-reservation/:
-   fixed navy header, cyan marquee ribbon, hero, lavender body, white tarifs
-   card, navy features band, events pills, navy footer — PLUS a fixed bottom
-   CTA bar so the widget drawer must overlay BOTH high-z fixed bars. */
-/* hide the theme's own page title + break out of the content column (full bleed) */
-.wp-block-post-title { display:none; }
-/* collapse the theme's content-area top spacing so the hero meets the header */
-.wp-block-post-content, .entry-content, main .wp-block-group {
-  margin-block-start:0 !important; padding-top:0 !important; }
-main { padding-top:0 !important; margin-top:0 !important; }
-#ag-site { --ag-navy:#0b2140; --ag-navy2:#0d2750; --ag-cyan:#29c1e8; --ag-pink:#e84393;
-  --ag-lav:#e4e8fb; font-family:"Poppins","Segoe UI",system-ui,sans-serif; color:#12244a;
-  margin:0; width:100vw; margin-left:calc(50% - 50vw); }
-#ag-site *, #ag-site *::before, #ag-site *::after { box-sizing:border-box; }
-/* deliberately aggressive host rules — must NOT reach into the widget */
-#ag-site h1,#ag-site h2,#ag-site h3 { letter-spacing:.02em; margin:0; }
-#ag-site a { color:inherit; text-decoration:none; }
-
-/* fixed header — the classic embed killer */
-.ag-header { position:fixed; top:0; left:0; right:0; z-index:99999; height:70px;
-  background:var(--ag-navy); display:flex; align-items:center; gap:2.2rem;
-  padding:0 2.5rem; box-shadow:0 2px 18px rgba(0,0,0,.35); }
-.ag-logo { color:var(--ag-cyan); font-weight:800; font-size:1.6rem; letter-spacing:.28em; }
-.ag-nav { display:flex; gap:2rem; margin-left:auto; align-items:center; color:#dfe9ff;
-  font-weight:600; font-size:.95rem; }
-.ag-btn-ghost { border:2px solid var(--ag-cyan); color:var(--ag-cyan); padding:.55rem 1.2rem;
-  border-radius:6px; font-weight:700; }
-/* fixed bottom CTA bar — second overlay obstacle */
-.ag-bottombar { position:fixed; bottom:0; left:0; right:0; z-index:99998;
-  background:var(--ag-cyan); color:#06263f; text-align:center; padding:.6rem 1rem;
-  font-weight:700; letter-spacing:.05em; }
-
-.ag-hero { margin-top:70px; background:
-  linear-gradient(115deg, rgba(232,67,147,.35), transparent 45%),
-  repeating-linear-gradient(100deg, transparent 0 90px, rgba(60,255,140,.25) 90px 92px),
-  repeating-linear-gradient(80deg, transparent 0 130px, rgba(255,40,40,.2) 130px 132px),
-  linear-gradient(#071a33,#0d2750); padding:6rem 2rem 5.5rem; text-align:center; }
-.ag-hero h1 { color:#fff; font-size:clamp(2.4rem,6vw,4.2rem); font-weight:800;
-  text-transform:uppercase; letter-spacing:.04em; }
-.ag-ribbon { background:var(--ag-cyan); color:#06263f; font-weight:800; overflow:hidden;
-  white-space:nowrap; padding:.55rem 0; text-transform:uppercase; }
-.ag-ribbon > div { display:inline-block; animation:ag-marquee 18s linear infinite; }
-@keyframes ag-marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
-
-.ag-tarifs { background:var(--ag-lav); padding:4rem 1.5rem 5rem; }
-.ag-card { max-width:1140px; margin:0 auto; background:#fff; border-radius:10px;
-  padding:2.2rem 2.5rem; box-shadow:0 10px 40px rgba(13,39,80,.10); }
-.ag-card-head { display:flex; gap:3rem; flex-wrap:wrap; margin-bottom:1.6rem; }
-.ag-card h2 { color:var(--ag-pink); font-size:1.9rem; font-weight:800; }
-.ag-card p { max-width:34rem; line-height:1.55; margin:.6rem 0 0; }
-
-.ag-features { background:var(--ag-navy2); color:#fff; padding:4.5rem 2rem;
-  display:flex; gap:4rem; justify-content:center; flex-wrap:wrap; text-align:center; }
-.ag-feature h3 { background:linear-gradient(90deg,var(--ag-pink),var(--ag-cyan));
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-  font-size:1.5rem; font-weight:800; }
-.ag-feature p { color:#cfe0ff; font-style:italic; margin:.6rem 0 0; }
-
-.ag-events { background:var(--ag-lav); padding:4.5rem 2rem; text-align:center; }
-.ag-events h2 { font-size:2rem; font-weight:800; }
-.ag-pills { margin-top:1.8rem; display:flex; gap:1.2rem; justify-content:center; flex-wrap:wrap; }
-.ag-pill { border:2px solid; border-image:linear-gradient(90deg,var(--ag-pink),var(--ag-cyan)) 1;
-  padding:.8rem 1.6rem; font-weight:700; }
-
-.ag-footer { background:var(--ag-navy); color:#cfe0ff; padding:3.5rem 2.5rem 5.5rem;
-  display:flex; gap:4rem; flex-wrap:wrap; justify-content:space-between; }
-.ag-footer .ag-logo { font-size:1.2rem; }
-.ag-footer ul { list-style:none; padding:0; margin:.4rem 0 0; line-height:2; font-size:.92rem; }
-</style>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M34N2W2W" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="ag-site" class="alignfull">
   <header class="ag-header">
-    <span class="ag-logo">ACTIVATE™</span>
+    <a class="ag-logo" href="index.html">ACTIVATE™</a>
     <nav class="ag-nav">
-      <a href="#">Le jeu ▾</a><a href="#">Infos &amp; Tarifs ▾</a>
-      <a href="#">Offres de groupe ▾</a><a href="#">Questions ▾</a>
-      <a class="ag-btn-ghost" href="#">Bon cadeau</a><span class="ag-lang"><a href="?lang=fr" data-lang="fr">FR</a>&nbsp;·&nbsp;<a href="?lang=en" data-lang="en">EN</a></span>
+      <a href="sessions.html">Sessions</a><a href="gift.html">Bon cadeau</a>
+      <a href="birthday.html">Anniversaire</a><a href="buttons.html">Vos boutons</a>
+      <span class="ag-lang"><a href="?lang=fr" data-lang="fr">FR</a>&nbsp;·&nbsp;<a href="?lang=en" data-lang="en">EN</a></span>
     </nav>
   </header>
 
@@ -126,28 +37,38 @@ main { padding-top:0 !important; margin-top:0 !important; }
   </div></div>
 
   <section class="ag-tarifs">
+    <div class="ag-cases">
+      <a class="ag-case" href="index.html"><b>Default: the four tiles</b><small>One tag, nothing else. 1h, 1h30, Gift card, Birthday.</small><code>&lt;activate-booking&gt;&lt;/activate-booking&gt;</code></a>
+      <a class="ag-case" href="sessions.html"><b>Sessions page: two tiles</b><small>A page that only sells game sessions.</small><code>&lt;activate-booking show="game60,game90"&gt;&lt;/activate-booking&gt;</code></a>
+      <a class="ag-case" href="gift.html"><b>Gift-card page: one tile</b><small>A single tile on a dedicated page.</small><code>&lt;activate-booking show="giftcard"&gt;&lt;/activate-booking&gt;</code></a>
+      <a class="ag-case" href="birthday.html"><b>Birthday page: one tile</b><small>The birthday booking on its own page.</small><code>&lt;activate-booking show="birthday"&gt;&lt;/activate-booking&gt;</code></a>
+      <a class="ag-case" href="buttons.html"><b>Your own buttons</b><small>No tiles at all; the site’s buttons open the booking.</small><code>&lt;activate-booking show="none"&gt;&lt;/activate-booking&gt;
+&lt;button data-smtz-offer="1h"&gt;Réserver 1h&lt;/button&gt;</code></a>
+      <a class="ag-case" href="english.html"><b>Forced English page</b><small>The widget follows the page language; here it is forced.</small><code>&lt;activate-booking lang="en"&gt;&lt;/activate-booking&gt;</code></a>
+      <a class="ag-case" href="links.html"><b>Campaign links</b><small>Newsletter / ad links that open the booking directly.</small><code>?smtz-offer=1h30&amp;smtz-date=…&amp;smtz-time=…</code></a>
+      <a class="ag-case" href="two.html"><b>Two widgets on one page</b><small>Tiles at the top of the page and again further down.</small><code>&lt;activate-booking&gt;&lt;/activate-booking&gt;
+…
+&lt;activate-booking show="game60"&gt;&lt;/activate-booking&gt;</code></a>
+    </div>
     <div class="ag-card">
       <div class="ag-card-head">
         <div>
-          <h2>Tarifs</h2>
-          <p>Réserve en ligne pour garantir ton créneau. Nous t&rsquo;accueillons également
-          sans réservation, sous réserve de disponibilité.</p>
+          <h2>Les quatre tuiles / the four tiles</h2>
+          <p>Réserve en ligne pour garantir ton créneau. Nous t&rsquo;accueillons également sans réservation, sous réserve de disponibilité.</p>
         </div>
       </div>
-      <!-- CLIENT PRODUCT: the site keeps its own two booking buttons. The widget
-           renders no card (show="none") and only provides the booking drawer;
-           each button names its offer with data-smtz-offer (the ?smtz-offer=
-           deep-link vocabulary: 60 / 90). A shared ?smtz-offer=90 link still
-           opens the drawer on arrival. -->
-      <activate-booking show="none"></activate-booking>
-      <div class="ag-site-buttons">
-        <button type="button" class="ag-site-btn" data-smtz-offer="60">Réserver 1h</button>
-        <button type="button" class="ag-site-btn" data-smtz-offer="90">Réserver 1h30</button>
+      <!-- ── what the client's page contains for this case ── -->
+      <div id="ag-demo">
+      <activate-booking></activate-booking>
       </div>
-      <script>(function(){try{
-document.querySelectorAll(".ag-lang a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-lang")===document.documentElement.lang);});
-}catch(e){}})();</script>
+      <p style="margin-top:1.4rem;font-weight:700">Le code de cette page / the tag on this page</p>
+      <script type="text/plain" id="ag-src">
+&lt;activate-booking&gt;&lt;/activate-booking&gt;
+      </script>
+      <pre class="ag-snippet" id="ag-snippet"></pre>
+      <div class="ag-note">Une seule balise, sans option : le widget affiche les quatre tuiles, détecte la langue de la page (FR / EN en haut à droite) et ouvre la réservation par-dessus le site. Chaque autre carte ci-dessus montre une variante.</div>
     </div>
+
   </section>
 
   <section class="ag-features">
@@ -156,41 +77,18 @@ document.querySelectorAll(".ag-lang a").forEach(function(a){a.classList.toggle("
     <div class="ag-feature"><h3>Défis accessibles<br>à tous</h3><p>Sans condition physique particulière.</p></div>
   </section>
 
-  <section class="ag-events">
-    <h2>Activate booste vos événements</h2>
-    <div class="ag-pills">
-      <span class="ag-pill">Anniversaire</span><span class="ag-pill">EVJF / EVG</span>
-      <span class="ag-pill">Team building</span><span class="ag-pill">Collectivités</span>
-    </div>
-  </section>
-
   <footer class="ag-footer">
     <div><span class="ag-logo">ACTIVATE™</span>
       <ul><li>Val d&rsquo;Europe — dès 6 ans</li><li>Jusqu&rsquo;à 12 joueurs par session</li></ul></div>
-    <div><strong>Infos</strong><ul><li>Le jeu</li><li>Tarifs</li><li>FAQ</li><li>Contact</li></ul></div>
+    <div><strong>Démo</strong><ul><li><a href="index.html">Les quatre tuiles</a></li><li><a href="buttons.html">Vos propres boutons</a></li><li><a href="links.html">Liens de campagne</a></li><li><a href="two.html">Deux widgets sur une page</a></li></ul></div>
     <div><strong>Légal</strong><ul><li>CGV</li><li>Confidentialité</li><li>Cookies</li></ul></div>
   </footer>
 
   <div class="ag-bottombar">🎁 BON CADEAU — offre spéciale cette semaine</div>
 </div>
 
-<!-- ── Smeetz Activate embed ────────────────────────────────────────────────
-     1. The dataLayer sink is created by the REAL GTM tag in <head> now
-        (GTM-M34N2W2W) — it runs before the widget boots, so the funnel
-        events always have somewhere to land.
-     2. Plain `defer` script — NOT type="module". The bundle is an IIFE and
-        `document.currentScript` is always null inside a module script, which
-        breaks asset-base resolution so fonts 404 on every embedding site.
-     3. No `integrity` / `crossorigin`: SRI forces a CORS-mode fetch and the
-        widget CDN answers no Access-Control-Allow-Origin to third parties
-        (AIR-CORS-01 / AIR-EMBED-01), so the script would not register at all.
-     4. This script tag, the <activate-booking show="none"> and the site's two
-        data-smtz-offer buttons above are EXACTLY what the client runs on the
-        TEST environment — see docs/features/ACTIVATE-INTEGRATION-READINESS.md,
-        "Your own buttons". Keep them in sync: the rig is only worth anything
-        while it runs what the client runs.
--->
+<!-- Smeetz Activate embed: plain `defer` (never type="module"), key baked in.
+     TEST bundle on this demo site; the client receives the production address. -->
 <script defer src="https://sdk.activate-test.smeetz.com/activate-booking.js"></script>
-
 </body>
 </html>

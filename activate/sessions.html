@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page « Sessions » : deux tuiles — Activate widget demo</title>
+<!-- Google Tag Manager — the CLIENT page owns the container; the widget only
+     pushes smtz_* events into the dataLayer this snippet creates. -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M34N2W2W');</script>
+<!-- End Google Tag Manager -->
+<script src="rig.js"></script>
+<link rel="preconnect" href="https://sdk.activate-test.smeetz.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="rig.css">
+<style>html,body{margin:0;padding:0}</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M34N2W2W" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div id="ag-site" class="alignfull">
+  <header class="ag-header">
+    <a class="ag-logo" href="index.html">ACTIVATE™</a>
+    <nav class="ag-nav">
+      <a href="sessions.html">Sessions</a><a href="gift.html">Bon cadeau</a>
+      <a href="birthday.html">Anniversaire</a><a href="buttons.html">Vos boutons</a>
+      <span class="ag-lang"><a href="?lang=fr" data-lang="fr">FR</a>&nbsp;·&nbsp;<a href="?lang=en" data-lang="en">EN</a></span>
+    </nav>
+  </header>
+
+  <section class="ag-hero"><h1>Nos sessions de jeu</h1></section>
+  <div class="ag-ribbon"><div>
+    Joue au frais : nos salles sont climatisées&nbsp;&nbsp;•&nbsp;&nbsp;Joue au frais : nos salles sont climatisées&nbsp;&nbsp;•&nbsp;&nbsp;Joue au frais : nos salles sont climatisées&nbsp;&nbsp;•&nbsp;&nbsp;Joue au frais : nos salles sont climatisées&nbsp;&nbsp;•&nbsp;&nbsp;
+  </div></div>
+
+  <section class="ag-tarifs">
+    <div class="ag-cases">
+      <a class="ag-case" href="index.html"><b>Default: the four tiles</b><small>One tag, nothing else. 1h, 1h30, Gift card, Birthday.</small><code>&lt;activate-booking&gt;&lt;/activate-booking&gt;</code></a>
+      <a class="ag-case" href="sessions.html"><b>Sessions page: two tiles</b><small>A page that only sells game sessions.</small><code>&lt;activate-booking show="game60,game90"&gt;&lt;/activate-booking&gt;</code></a>
+      <a class="ag-case" href="gift.html"><b>Gift-card page: one tile</b><small>A single tile on a dedicated page.</small><code>&lt;activate-booking show="giftcard"&gt;&lt;/activate-booking&gt;</code></a>
+      <a class="ag-case" href="birthday.html"><b>Birthday page: one tile</b><small>The birthday booking on its own page.</small><code>&lt;activate-booking show="birthday"&gt;&lt;/activate-booking&gt;</code></a>
+      <a class="ag-case" href="buttons.html"><b>Your own buttons</b><small>No tiles at all; the site’s buttons open the booking.</small><code>&lt;activate-booking show="none"&gt;&lt;/activate-booking&gt;
+&lt;button data-smtz-offer="1h"&gt;Réserver 1h&lt;/button&gt;</code></a>
+      <a class="ag-case" href="english.html"><b>Forced English page</b><small>The widget follows the page language; here it is forced.</small><code>&lt;activate-booking lang="en"&gt;&lt;/activate-booking&gt;</code></a>
+      <a class="ag-case" href="links.html"><b>Campaign links</b><small>Newsletter / ad links that open the booking directly.</small><code>?smtz-offer=1h30&amp;smtz-date=…&amp;smtz-time=…</code></a>
+      <a class="ag-case" href="two.html"><b>Two widgets on one page</b><small>Tiles at the top of the page and again further down.</small><code>&lt;activate-booking&gt;&lt;/activate-booking&gt;
+…
+&lt;activate-booking show="game60"&gt;&lt;/activate-booking&gt;</code></a>
+    </div>
+    <div class="ag-card">
+      <div class="ag-card-head">
+        <div>
+          <h2>Page « Sessions » : deux tuiles</h2>
+          <p>Une page qui ne vend que les sessions : on ne garde que 1h et 1h30.</p>
+        </div>
+      </div>
+      <!-- ── what the client's page contains for this case ── -->
+      <div id="ag-demo">
+      <activate-booking show="game60,game90"></activate-booking>
+      </div>
+      <p style="margin-top:1.4rem;font-weight:700">Le code de cette page / the tag on this page</p>
+      <script type="text/plain" id="ag-src">
+&lt;activate-booking show="game60,game90"&gt;&lt;/activate-booking&gt;
+      </script>
+      <pre class="ag-snippet" id="ag-snippet"></pre>
+      <div class="ag-note"><code>show="game60,game90"</code> — les mots acceptés : <code>game60</code>/<code>1h</code>, <code>game90</code>/<code>1h30</code>, <code>giftcard</code>/<code>gift</code>, <code>birthday</code>/<code>anniversaire</code>. Un mot inconnu est ignoré.</div>
+    </div>
+
+  </section>
+
+  <section class="ag-features">
+    <div class="ag-feature"><h3>2 à 5 joueurs<br>par équipe</h3><p>Au-delà de 5,<br>faire plusieurs équipes</p></div>
+    <div class="ag-feature"><h3>à partir<br>de 6 ans</h3><p>Jusqu&rsquo;à 12 ans les joueurs doivent<br>être accompagnés d&rsquo;un adulte</p></div>
+    <div class="ag-feature"><h3>Défis accessibles<br>à tous</h3><p>Sans condition physique particulière.</p></div>
+  </section>
+
+  <footer class="ag-footer">
+    <div><span class="ag-logo">ACTIVATE™</span>
+      <ul><li>Val d&rsquo;Europe — dès 6 ans</li><li>Jusqu&rsquo;à 12 joueurs par session</li></ul></div>
+    <div><strong>Démo</strong><ul><li><a href="index.html">Les quatre tuiles</a></li><li><a href="buttons.html">Vos propres boutons</a></li><li><a href="links.html">Liens de campagne</a></li><li><a href="two.html">Deux widgets sur une page</a></li></ul></div>
+    <div><strong>Légal</strong><ul><li>CGV</li><li>Confidentialité</li><li>Cookies</li></ul></div>
+  </footer>
+
+  <div class="ag-bottombar">🎁 BON CADEAU — offre spéciale cette semaine</div>
+</div>
+
+<!-- Smeetz Activate embed: plain `defer` (never type="module"), key baked in.
+     TEST bundle on this demo site; the client receives the production address. -->
+<script defer src="https://sdk.activate-test.smeetz.com/activate-booking.js"></script>
+</body>
+</html>
