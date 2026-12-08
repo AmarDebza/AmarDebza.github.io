@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MAAG embed test page</title>
+  <style>
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #f4f4f5; color: #18181b; }
+    .banner { background: #b91c1c; color: #fff; padding: 10px 20px; font-weight: 600; }
+    main { max-width: 860px; margin: 0 auto; padding: 24px 20px 80px; }
+    section { background: #fff; border: 1px solid #e4e4e7; border-radius: 10px; padding: 20px; margin: 20px 0; }
+    h1 { font-size: 24px; margin: 0 0 8px; }
+    h2 { font-size: 20px; margin: 0 0 6px; }
+    code { background: #f4f4f5; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+    ul { padding-left: 20px; }
+    .meta { color: #52525b; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="banner">Test page for the MAAG ticketing embed. Not the MAAG website. Pre-prod bundle: real payments, do not pay.</div>
+
+  <main>
+    <h1>MAAG embed test</h1>
+    <p class="meta">Same integration as the client's show pages: the existing Smeetz Embed Code (group 19380) plus the one script tag and <code>&lt;maag-app&gt;</code>.</p>
+    <ul>
+      <li><a href="?exp=sdk">?exp=sdk</a>: force the new booking (mapped products open <code>&lt;maag-app&gt;</code>).</li>
+      <li><a href="?exp=b2c">?exp=b2c</a>: force the Smeetz widget.</li>
+      <li><a href="?offer=sister-act">?offer=sister-act</a> / <a href="?offer=cats">?offer=cats</a>: deep links.</li>
+      <li><a href="de.html">no parameter</a>: Flagsmith rollout decides.</li>
+    </ul>
+
+    <!-- Start Smeetz Embed Code (as on the client's pages) -->
+    <script>
+      if (!window.hasSmeetz) {
+        !function (e, t, n, i, p, r, s) {
+          e[n] || ((p = e[n] = function () {
+            p.p ? p.p.apply(p, arguments) : p.q.push(arguments);
+          }).q = [], p.t = 1 * new Date(), p.g = "19380", (r = t.createElement("script")).async = 1,
+            r.src = "https://tracker.smeetz.com/smeetz-main-widget.js", (s = t.getElementsByTagName("script")[0]).parentNode.insertBefore(r, s));
+        }(window, document, "_smtz");
+        window.hasSmeetz = true;
+      }
+    </script>
+
+    <section>
+      <h2>Sister Act</h2>
+      <p class="meta">wid 5036, product 75438 (mapped to <code>sister-act</code> in pre-prod)</p>
+      <div class="smeetz-cta" data-color="112, 0, 47, 1" data-ncal="true" data-lang="de">
+        <div class="smtz-w" data-smtz-gid="19380" data-smtz-wid="5036"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Cats</h2>
+      <p class="meta">wid 6038, product 77211 (not mapped in pre-prod: opens the Smeetz widget)</p>
+      <div class="smeetz-cta" data-color="112, 0, 47, 1" data-ncal="true" data-lang="de">
+        <div class="smtz-w" data-smtz-gid="19380" data-smtz-wid="6038"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- The client snippet -->
+  <script src="https://sdk.maag-preprod.smeetz.com/embed/maag-app.js" defer></script>
+  <maag-app></maag-app>
+</body>
+</html>
